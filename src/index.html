@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Ball Wiki</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="pitch" aria-hidden="true"></div>
+
+  <header class="scoreboard">
+    <div class="board">
+      <div>
+        <h1><span class="ball" aria-hidden="true">&#9917;</span> BALL WIKI</h1>
+        <p class="tag">Current &amp; retired players, any era</p>
+      </div>
+      <div class="info-wrap">
+        <button id="info" type="button" class="info" aria-expanded="false" aria-controls="sources-panel" aria-label="Data sources">i</button>
+        <div id="sources-panel" class="popover" role="dialog" aria-label="Data sources" hidden>
+          <h2>Data sources</h2>
+          <p id="sources-note" class="small"></p>
+          <ul id="sources-list"></ul>
+        </div>
+      </div>
+    </div>
+    <p id="coverage" class="coverage" hidden></p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="find-h">
+      <h2 id="find-h">Team sheet</h2>
+      <label for="q">Search a player (typos are fine)</label>
+      <input id="q" type="text" autocomplete="off" maxlength="80" spellcheck="false" placeholder="e.g. Ronaldo">
+      <ul id="results" aria-label="Matching players"></ul>
+    </section>
+
+    <section id="card" class="player-card" aria-live="polite" hidden></section>
+
+    <section id="checks" class="panel" aria-labelledby="check-h" hidden>
+      <h2 id="check-h">Referee checks</h2>
+      <p class="small">Pick up to three criteria. Green = matches, red = does not, yellow = no evidence in our data.</p>
+      <div id="rows"></div>
+    </section>
+  </main>
+
+  <script src="sources.js"></script>
+  <script src="search.js"></script>
+  <script src="criteria.js"></script>
+  <script src="../data/players.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
