@@ -1,0 +1,12 @@
+{
+  "name": "ball-wiki",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ball Knowledge helper: look up a footballer and check them against three criteria.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
