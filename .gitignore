@@ -6,5 +6,8 @@ data/players.js
 data/players.js.tmp
 
 node_modules/
+
+# Built site for GitHub Pages (scripts/publish_pages.js)
+dist/
 *.tmp
 .env

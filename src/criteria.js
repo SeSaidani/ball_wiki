@@ -185,7 +185,16 @@ function conflictsWith(id, otherId) {
   return CONFLICTS.some(([a, b]) => (a === id && b === otherId) || (a === otherId && b === id));
 }
 
-const criteriaApi = { CRITERIA, CONFLICTS, evaluate, conflictsWith, ageYears, parseIso };
+// May criterion `id` be chosen in a row when `others` (ids) are chosen in the
+// other rows? Parameterised criteria (position, nationality, ...) may repeat
+// with different values; a parameterless one repeated adds nothing.
+function canChoose(id, others) {
+  const c = CRITERIA.find((x) => x.id === id);
+  if (!c) return false;
+  return !others.some((o) => (o === id && !c.param) || conflictsWith(id, o));
+}
+
+const criteriaApi = { CRITERIA, CONFLICTS, evaluate, conflictsWith, canChoose, ageYears, parseIso };
 if (typeof module !== "undefined" && module.exports) {
   module.exports = criteriaApi;
 } else {

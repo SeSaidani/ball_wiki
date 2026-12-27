@@ -262,7 +262,10 @@
         refreshDisabled();
         evaluateRows();
       });
-      param.addEventListener("change", evaluateRows);
+      param.addEventListener("change", () => {
+        refreshDisabled();
+        evaluateRows();
+      });
       host.append(el("div", { class: "row" }, sel, param, verdict));
     }
   }
@@ -289,8 +292,14 @@
       for (const opt of row.sel.options) {
         if (!opt.value) continue;
         const others = chosen.filter((v, j) => j !== i && v);
-        const clash = others.some((o) => o === opt.value || BW.conflictsWith(opt.value, o));
-        opt.disabled = clash || opt.dataset.unavailable === "1";
+        opt.disabled = !BW.canChoose(opt.value, others) || opt.dataset.unavailable === "1";
+      }
+      // Same criterion in another row: that row's value cannot be picked again.
+      const taken = new Set(
+        rows.filter((r, j) => j !== i && r.sel.value && r.sel.value === row.sel.value && r.param.value).map((r) => r.param.value)
+      );
+      for (const opt of row.param.options) {
+        if (opt.value) opt.disabled = taken.has(opt.value);
       }
     });
   }

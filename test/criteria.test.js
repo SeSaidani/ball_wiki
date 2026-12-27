@@ -104,6 +104,17 @@ test("conflicting pairs are detected and unknown ids throw", () => {
   assert.throws(() => evaluate("nope", {}));
 });
 
+test("canChoose: parameterised criteria may repeat, others may not", () => {
+  const { canChoose } = require("../src/criteria.js");
+  assert.equal(canChoose("position", ["position"]), true);
+  assert.equal(canChoose("nationality", ["nationality", "nationality"]), true);
+  assert.equal(canChoose("over30", ["over30"]), false);
+  assert.equal(canChoose("over30", ["under25"]), false);
+  assert.equal(canChoose("retired", ["active", "position"]), false);
+  assert.equal(canChoose("over30", ["position", "retired"]), true);
+  assert.equal(canChoose("nope", []), false);
+});
+
 test("every criterion has a unique id and a label", () => {
   const ids = CRITERIA.map((c) => c.id);
   assert.equal(new Set(ids).size, ids.length);
